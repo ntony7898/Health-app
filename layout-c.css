@@ -460,3 +460,6 @@ body, .bsub, .small-note, .note-box, .mname, .dmacros, .dgoal, .dsub, .hgrid, .l
 
 .sheettop { cursor: grab; }
 .sheettop .grab { touch-action: none; }
+
+.sheettop { touch-action: none; }
+.sheet .grab { width: 44px; height: 5px; }

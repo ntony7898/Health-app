@@ -570,7 +570,7 @@
       const fast = moved > 40 && dt < 350 && moved / dt > 0.45;
       sh.style.transition = "";
       sh.style.transform = "";
-      if (moved > 110 || fast) closeSheet();
+      if (moved > 80 || fast) closeSheet();
     }
     // Touch (phones): touch events keep coming even while the details can scroll
     top.addEventListener("touchstart", (e) => { if (e.target.closest("button")) return; const t = e.touches[0]; begin(t.clientY, t.clientX, false); }, { passive: true });
@@ -578,8 +578,17 @@
     function tmove(e) { const t = e.touches[0]; if (move(t.clientY, t.clientX) && e.cancelable) e.preventDefault(); }
     top.addEventListener("touchmove", tmove, { passive: false });
     body.addEventListener("touchmove", tmove, { passive: false });
-    top.addEventListener("touchend", end); top.addEventListener("touchcancel", end);
-    body.addEventListener("touchend", end); body.addEventListener("touchcancel", end);
+    function cancel() {
+      // iPhone can cancel a touch when it takes over scrolling; still close if the panel was pulled far enough
+      if (!active) return;
+      const moved = decided ? dy : 0;
+      active = false;
+      sh.style.transition = "";
+      sh.style.transform = "";
+      if (moved > 80) closeSheet();
+    }
+    top.addEventListener("touchend", end); top.addEventListener("touchcancel", cancel);
+    body.addEventListener("touchend", end); body.addEventListener("touchcancel", cancel);
     // Mouse (computer)
     let pid = null;
     top.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("button")) return; pid = e.pointerId; begin(e.clientY, e.clientX, false); });
